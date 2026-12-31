@@ -12,11 +12,11 @@
          naturally if it needs more room. */
       if (day.id === 'day1') return;
 
-      const text = (day.innerText || '').replace(/\s+/g, ' ').trim();
+      const text = (day.textContent || '').replace(/\s+/g, ' ').trim();
       const chars = text.length;
       const events = day.querySelectorAll('.event').length;
       const longBlocks = [...day.querySelectorAll('.event-card, .note')]
-        .filter(el => (el.innerText || '').trim().length >= 220).length;
+        .filter(el => (el.textContent || '').trim().length >= 220).length;
 
       const isVeryDense =
         chars >= 1200 ||
